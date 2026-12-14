@@ -8,7 +8,10 @@ Big non-cache folders (Movies, Downloads, local AI models) are listed by `review
 
 ## Install
 
-Download `mac-cleaner-aarch64-apple-darwin.tar.gz` from the Releases page, then:
+**DMG:** download `mac-cleaner-aarch64.dmg` from the Releases page, open it, and double-click `Install.command`
+(right-click > Open the first time, since it is not notarized).
+
+**Or the tarball:** download `mac-cleaner-aarch64-apple-darwin.tar.gz`, then:
 
 ```sh
 tar xzf mac-cleaner-aarch64-apple-darwin.tar.gz
