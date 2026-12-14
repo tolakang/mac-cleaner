@@ -8,6 +8,15 @@ Big non-cache folders (Movies, Downloads, local AI models) are listed by `review
 
 ## Install
 
+**Easiest (no Gatekeeper warning):**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/tolakang/mac-cleaner/main/install.sh | bash
+```
+
+The DMG and tarball are not notarized, so macOS blocks them when downloaded in a browser.
+If you use the DMG: click Done, then System Settings > Privacy & Security > Open Anyway.
+
 **DMG:** download `mac-cleaner-aarch64.dmg` from the Releases page, open it, and double-click `Install.command`
 (right-click > Open the first time, since it is not notarized).
 
