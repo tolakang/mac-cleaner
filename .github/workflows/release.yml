@@ -13,19 +13,10 @@ jobs:
     runs-on: macos-latest   # Apple Silicon (arm64)
     steps:
       - uses: actions/checkout@v6
-      - name: Build
-        run: cargo build --release --target aarch64-apple-darwin
-      - name: Package tarball and DMG
-        run: |
-          OUT=dist; mkdir -p "$OUT" dmgroot
-          BIN=target/aarch64-apple-darwin/release/mac-cleaner
-          tar czf "$OUT/mac-cleaner-aarch64-apple-darwin.tar.gz" -C target/aarch64-apple-darwin/release mac-cleaner
-          cp "$BIN" dmgroot/mac-cleaner
-          cp packaging/Install.command dmgroot/Install.command
-          cp README.md dmgroot/README.md
-          chmod +x dmgroot/Install.command dmgroot/mac-cleaner
-          hdiutil create -volname "mac-cleaner" -srcfolder dmgroot -ov -format UDZO "$OUT/mac-cleaner-aarch64.dmg"
-          (cd "$OUT" && shasum -a 256 * > SHA256SUMS.txt)
+      - name: Add target
+        run: rustup target add aarch64-apple-darwin
+      - name: Build app, DMG and CLI
+        run: ./packaging/build-app.sh
       - uses: actions/upload-artifact@v6
         with:
           name: mac-cleaner-aarch64-apple-darwin

@@ -1,44 +1,45 @@
-# mac-cleaner
+# Mac Cleaner
 
-A small Rust command-line tool that finds and removes regenerable caches on macOS (Apple Silicon).
+Finds and removes regenerable caches on macOS (Apple Silicon). Two ways to use it:
 
-Safe by default: it only reports unless you pass `--yes` and confirm. It deletes only a built-in list of caches
-(pnpm, npm, pip, Homebrew, cargo, Chrome, Brave, Xcode DerivedData, old app-updater downloads, Trash, ...).
-Big non-cache folders (Movies, Downloads, local AI models) are listed by `review` and never deleted.
+- **Mac Cleaner.app**: a window with checkboxes and a Clean button. Double-click, no Terminal.
+- **mac-cleaner**: the same thing as a command-line tool.
 
-## Install
+It only deletes a built-in list of caches (pnpm, npm, pip, Homebrew, cargo, Chrome, Brave, Xcode DerivedData,
+old app-updater downloads, Trash, ...). Big non-cache folders (Movies, Downloads, local AI models) are shown for
+you to check yourself and are never deleted. Deletion is permanent and always asks first.
 
-**Easiest (no Gatekeeper warning):**
+## Install the app
+
+**Easiest (no macOS warning)**, paste this once in Terminal:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/tolakang/mac-cleaner/main/install.sh | bash
 ```
 
-The DMG and tarball are not notarized, so macOS blocks them when downloaded in a browser.
-If you use the DMG: click Done, then System Settings > Privacy & Security > Open Anyway.
+It installs **Mac Cleaner** into Applications and opens it. After that, open it like any app.
 
-**DMG:** download `mac-cleaner-aarch64.dmg` from the Releases page, open it, and double-click `Install.command`
-(right-click > Open the first time, since it is not notarized).
+**Or download the DMG** from the Releases page, drag the app to Applications, and open it.
+The app is not notarized (that needs a paid Apple Developer account), so macOS may say it cannot verify it:
+click Done, then System Settings > Privacy & Security > scroll down > **Open Anyway**.
 
-**Or the tarball:** download `mac-cleaner-aarch64-apple-darwin.tar.gz`, then:
-
-```sh
-tar xzf mac-cleaner-aarch64-apple-darwin.tar.gz
-xattr -d com.apple.quarantine mac-cleaner   # binary is not notarized
-sudo mv mac-cleaner /usr/local/bin/
-```
-
-Or build it yourself: `cargo build --release` (binary in `target/release/mac-cleaner`).
-
-## Use
+## Command line
 
 ```sh
 mac-cleaner scan            # sizes of each cache
 mac-cleaner clean           # dry run
-mac-cleaner clean --yes     # delete (asks to confirm, permanent, skips Trash)
+mac-cleaner clean --yes     # delete (asks to confirm)
 mac-cleaner clean pnpm pip --yes   # only some caches
 mac-cleaner review          # big folders worth checking by hand
-mac-cleaner list            # cache names
 ```
 
-Quit apps like Chrome before cleaning their caches. Deleted files cannot be restored.
+Get the binary from the Releases page (`mac-cleaner-aarch64-apple-darwin.tar.gz`) or `cargo build --release`.
+
+## Build
+
+```sh
+cargo run --release --features gui --bin MacCleaner   # window app
+./packaging/build-app.sh                              # on a Mac: .app, DMG and tarball in dist/
+```
+
+Pushing a tag like `v0.2.0` builds everything on GitHub and publishes a release.
