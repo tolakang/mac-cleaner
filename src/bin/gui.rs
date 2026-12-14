@@ -180,8 +180,14 @@ impl eframe::App for App {
 }
 
 fn main() -> eframe::Result {
+    // Same PNG the .app bundle uses, so the Dock/window icon matches the Finder icon.
+    let icon = eframe::icon_data::from_png_bytes(include_bytes!("../../packaging/icon.png"))
+        .expect("valid icon png");
     let opts = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_inner_size([560.0, 520.0]).with_min_inner_size([460.0, 380.0]),
+        viewport: egui::ViewportBuilder::default()
+            .with_inner_size([560.0, 520.0])
+            .with_min_inner_size([460.0, 380.0])
+            .with_icon(icon),
         ..Default::default()
     };
     eframe::run_native(
